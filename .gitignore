@@ -1,0 +1,27 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# Секреты и ключи: в публичный репозиторий не попадают никогда.
+.env*
+*.pem
+*.key
+*.p12
+id_rsa*
+
+# Каталоги приватного репозитория: витрина их не содержит.
+.roo/
+Plans/
+docs/
+wbai/
+miniapp/
+deploy/
+tests/
+
+# Служебные и сборочные артефакты.
+*.sql
+*.map
+dist/
+__pycache__/
+*.pyc
