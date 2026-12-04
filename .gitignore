@@ -13,7 +13,6 @@ id_rsa*
 # Каталоги приватного репозитория: витрина их не содержит.
 .roo/
 Plans/
-docs/
 wbai/
 miniapp/
 deploy/

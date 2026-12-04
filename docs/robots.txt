@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nightbyss.github.io/omnicard-showcase/sitemap.xml

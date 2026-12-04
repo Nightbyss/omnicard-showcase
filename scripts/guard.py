@@ -19,7 +19,7 @@
 
 Использование:
     python scripts/guard.py            # исходники витрины
-    python scripts/guard.py dist       # собранный артефакт (ловит __BASE_URL__)
+    python scripts/guard.py docs       # только опубликованный каталог витрины
 """
 
 from __future__ import annotations

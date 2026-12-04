@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/omnicard-logo.svg" alt="Логотип Omnicard AI" width="72" height="72">
+  <img src="docs/assets/omnicard-logo.svg" alt="Логотип Omnicard AI" width="72" height="72">
 </p>
 
 <h1 align="center">Omnicard AI</h1>
@@ -74,7 +74,7 @@ Omnicard AI — коммерческая платформа, которая де
 
 | Telegram Mini App | Инфографика 1200×1600 | Результат генерации |
 |---|---|---|
-| <img src="assets/screen-miniapp.png" alt="Форма генерации: площадка, режимы Fast/Expert/Ultra, описание товара" width="230"> | <img src="assets/screen-infographic.webp" alt="Сгенерированная карточка инфографики 1200×1600" width="230"> | <img src="assets/screen-result.jpg" alt="Результат: SEO-описание и характеристики с пояснениями" width="230"> |
+| <img src="docs/assets/screen-miniapp.png" alt="Форма генерации: площадка, режимы Fast/Expert/Ultra, описание товара" width="230"> | <img src="docs/assets/screen-infographic.webp" alt="Сгенерированная карточка инфографики 1200×1600" width="230"> | <img src="docs/assets/screen-result.jpg" alt="Результат: SEO-описание и характеристики с пояснениями" width="230"> |
 | Площадка, режим глубины, описание товара | Фон, вёрстка и тексты собраны автоматически | SEO-описание и характеристики с пояснениями |
 
 ## Стек
@@ -96,6 +96,11 @@ Vite · Tailwind · ЮKassa · OpenRouter · Pillow
 на этом продукте.
 
 Связаться: [Telegram](https://t.me/wb_seo_copilot_bot) · help.omnicard.ai@mail.ru
+
+## Структура репозитория
+
+- Каталог `docs` — готовая страница витрины: разметка, стили, скрипт и изображения. GitHub Pages публикует именно его.
+- Файл `scripts/guard.py` — проверка публичных файлов на закрытые данные перед публикацией.
 
 ## Права
 
