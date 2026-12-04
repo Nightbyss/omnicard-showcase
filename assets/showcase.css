@@ -555,19 +555,10 @@ section[hidden] {
   overflow: hidden;
 }
 
+/* Пропорция совпадает с реальным размером скриншота Mini App (780×1688),
+   поэтому кадр показывается целиком, без обрезки шапки и нижней навигации. */
 .shot-phone {
-  aspect-ratio: 9 / 16;
-}
-
-/* Широкий кадр показываем целиком, без обрезки: у баннера и скриншотов
-   каталога важна вся площадь, а не заливка рамки. */
-.shot-wide {
-  aspect-ratio: auto;
-}
-
-.shot-wide .shot-img {
-  height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 780 / 1688;
 }
 
 .shot-card {

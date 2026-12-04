@@ -72,19 +72,10 @@ Omnicard AI — коммерческая платформа, которая де
 
 ## Скриншоты
 
-<p align="center">
-  <img src="assets/og-image.png" alt="Витрина Omnicard AI: генерация карточек для Wildberries и Ozon" width="820">
-</p>
-
-<!-- Галерея под реальные скриншоты: положите файлы в assets/ и раскомментируйте строку.
-
-<p align="center">
-  <img src="assets/screen-miniapp.png" alt="Telegram Mini App: экран генерации карточки" width="240">
-  <img src="assets/screen-infographic.png" alt="Сгенерированная карточка инфографики 1200×1600" width="240">
-  <img src="assets/screen-batch.png" alt="Пакетная обработка каталога" width="240">
-</p>
-
-На сайте index.html те же файлы подхватываются автоматически: пока файла нет — блок скрыт. -->
+| Telegram Mini App | Инфографика 1200×1600 | Результат генерации |
+|---|---|---|
+| <img src="assets/screen-miniapp.png" alt="Форма генерации: площадка, режимы Fast/Expert/Ultra, описание товара" width="230"> | <img src="assets/screen-infographic.webp" alt="Сгенерированная карточка инфографики 1200×1600" width="230"> | <img src="assets/screen-result.jpg" alt="Результат: SEO-описание и характеристики с пояснениями" width="230"> |
+| Площадка, режим глубины, описание товара | Фон, вёрстка и тексты собраны автоматически | SEO-описание и характеристики с пояснениями |
 
 ## Стек
 
