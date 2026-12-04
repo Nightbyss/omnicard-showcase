@@ -352,88 +352,6 @@ p {
   color: var(--muted);
 }
 
-/* Шаги */
-.steps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.steps li {
-  position: relative;
-  padding: 0 0 var(--space-3) var(--space-5);
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-4);
-  height: var(--space-4);
-  border-radius: 50%;
-  background: var(--accent-strong);
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.steps li p {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* Тарифы */
-.pricing-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-3);
-  padding: 0;
-  list-style: none;
-}
-
-.price-card {
-  padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-}
-
-.price-card-featured {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 1px var(--gold) inset;
-}
-
-.price {
-  margin: 0;
-  font-size: var(--fs-5);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.tokens {
-  margin: 0 0 var(--space-1);
-  color: var(--gold-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.price-card p:last-child {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--fs-2);
-}
-
-.canon-note {
-  color: var(--muted);
-  font-size: var(--fs-1);
-}
-
 /* Технологии */
 .stack-list {
   display: flex;
@@ -512,6 +430,217 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
+/* Метрики-цифры */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metric {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.metric-value {
+  margin: 0;
+  font-size: var(--fs-4);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+  margin: var(--space-0) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-1);
+}
+
+/* Три точки входа: Telegram-бот, Mini App, веб-кабинет */
+.entry-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry-card {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.entry-kicker {
+  display: block;
+  margin: 0 0 var(--space-1);
+  color: var(--gold-text);
+  font-size: var(--fs-1);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.entry-card h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.entry-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Инженерные оптимизации: вертикальный список с акцентной линией */
+.opt-list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 70ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opt-item {
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
+  border-left: 3px solid var(--accent);
+}
+
+.opt-item h3 {
+  margin: 0 0 var(--space-0);
+}
+
+.opt-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Галерея скриншотов: карточка держит пропорцию, картинка обрезается по ней */
+.gallery {
+  display: grid;
+  /* auto-fit: пока загружен один кадр, он занимает всю ширину, а не треть
+     сетки с двумя пустыми колонками. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  min-width: 0;
+}
+
+/* Скрипт скрывает битые кадры: скрытое не занимает места в сетке. */
+.gallery-item[hidden],
+section[hidden] {
+  display: none;
+}
+
+.shot {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.shot-phone {
+  aspect-ratio: 9 / 16;
+}
+
+/* Широкий кадр показываем целиком, без обрезки: у баннера и скриншотов
+   каталога важна вся площадь, а не заливка рамки. */
+.shot-wide {
+  aspect-ratio: auto;
+}
+
+.shot-wide .shot-img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.shot-card {
+  aspect-ratio: 3 / 4;
+}
+
+.shot-img {
+  display: block;
+  width: 100%;
+  /* height: 100% вместе с min-height: 0 держит кадр внутри пропорции
+     карточки, а подпись остаётся видимой под ним. */
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  aspect-ratio: inherit;
+}
+
+.shot figcaption {
+  padding: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--fs-1);
+}
+
+/* Оффер для агентств: акцентная карточка с золотой линией слева */
+.offer {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.offer-body h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.offer-list {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.offer-list li {
+  position: relative;
+  padding-left: var(--space-4);
+  color: var(--muted);
+}
+
+.offer-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: var(--space-1);
+  top: 0;
+  color: var(--gold-text);
+  font-weight: 700;
+}
+
+.offer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.offer-note {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-1);
+}
+
 @media (min-width: 720px) {
   .nav-links {
     order: 0;
@@ -525,8 +654,8 @@ summary:focus-visible,
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .pricing-list {
-    grid-template-columns: repeat(2, 1fr);
+  .entry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -535,8 +664,8 @@ summary:focus-visible,
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .pricing-list {
-    grid-template-columns: repeat(4, 1fr);
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -553,9 +682,26 @@ summary:focus-visible,
   .hero-cta .btn-primary {
     flex: 1 1 100%;
   }
+
+  .metrics {
+    gap: var(--space-1);
+  }
+
+  .metric,
+  .entry-card {
+    padding: var(--space-2);
+  }
+
+  .offer {
+    padding: var(--space-2);
+  }
+
+  .offer-cta .btn {
+    flex: 1 1 100%;
+  }
 }
 
-/* --- Сдерживающий слой против копирования (план §5.1) ---
+/* --- Сдерживающий слой против копирования ---
    Точечно: выделение отключено только в контентных блоках.
    Ссылки, кнопки и поля ввода остаются полностью рабочими. */
 
@@ -642,5 +788,14 @@ select,
 
   .watermark {
     opacity: 0.12;
+  }
+
+  /* Скриншоты на бумаге бесполезны: печатаем смысл, не картинки. */
+  .gallery {
+    display: none;
+  }
+
+  .offer {
+    box-shadow: none;
   }
 }

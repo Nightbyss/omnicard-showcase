@@ -1,7 +1,7 @@
-/* Сдерживающий слой витрины Omnicard AI (план §5.2).
+/* Сдерживающий слой витрины Omnicard AI.
    Точечное сдерживание: текст в контентных блоках нельзя выделить и перетащить,
    а ссылки, кнопки, поля ввода и контекстные меню работают как обычно.
-   Слой не защищает от view-source, devtools и скриншотов.
+   Слой влияет только на поведение страницы в браузере.
    Без зависимостей, без сети, без аналитики. */
 
 (function () {
@@ -63,9 +63,68 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', disableDecorativeDrag);
-  } else {
+  // Галерея: нет файла — нет блока. Пока скриншоты не залиты, битые кадры
+  // не показываются, а опустевшая секция целиком убирается с экрана.
+  var GALLERY = 'ul[data-gallery]';
+  var GALLERY_ITEM = 'li.gallery-item';
+  var SHOT = 'img.shot-img';
+
+  function hideSectionIfEmpty(gallery) {
+    var items = gallery.querySelectorAll(GALLERY_ITEM);
+    for (var index = 0; index < items.length; index += 1) {
+      if (!items[index].hasAttribute('hidden')) {
+        return;
+      }
+    }
+    var section = gallery.closest ? gallery.closest('section') : null;
+    if (section) {
+      section.setAttribute('hidden', '');
+    }
+  }
+
+  function hideGalleryItem(image) {
+    var item = image.closest ? image.closest(GALLERY_ITEM) : null;
+    if (!item) {
+      return;
+    }
+    item.setAttribute('hidden', '');
+    var gallery = item.closest ? item.closest(GALLERY) : null;
+    if (gallery) {
+      hideSectionIfEmpty(gallery);
+    }
+  }
+
+  function onGalleryError(event) {
+    var target = event.target;
+    if (target && target.tagName === 'IMG' && matches(target, SHOT)) {
+      hideGalleryItem(target);
+    }
+  }
+
+  function setupGallery() {
+    var galleries = document.querySelectorAll(GALLERY);
+    for (var g = 0; g < galleries.length; g += 1) {
+      var gallery = galleries[g];
+      var images = gallery.querySelectorAll(SHOT);
+      // Картинка, сломавшаяся до выполнения скрипта, уже не пришлёт error.
+      for (var index = 0; index < images.length; index += 1) {
+        if (images[index].complete && images[index].naturalWidth === 0) {
+          hideGalleryItem(images[index]);
+        }
+      }
+      hideSectionIfEmpty(gallery);
+      gallery.addEventListener('error', onGalleryError, true);
+    }
+  }
+
+  function init() {
     disableDecorativeDrag();
+    setupGallery();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();

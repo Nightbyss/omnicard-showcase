@@ -5,31 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Omnicard AI — SEO-карточки для Wildberries и Ozon</title>
-  <meta name="description" content="Omnicard AI создаёт SEO-заголовки, описания, характеристики и ключевые слова для карточек Wildberries и Ozon, проверяет готовые карточки и помогает вести каталог.">
+  <title>Omnicard AI — инженерный кейс: бот, Telegram Mini App и веб-SPA на одном backend</title>
+  <meta name="description" content="Кейс Omnicard AI: SaaS-платформа для карточек Wildberries и Ozon. Один backend и три точки входа, 211 000 строк кода, 5 300+ автотестов, AI-генерация инфографики 1200×1600.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://sellerseoai.ru/landing/">
 
   <!-- Open Graph -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Omnicard AI">
-  <meta property="og:title" content="Omnicard AI — SEO-карточки для Wildberries и Ozon">
-  <meta property="og:description" content="Заголовки, описания, характеристики и ключевые слова под алгоритмы маркетплейсов. Аудит готовых карточек, история, экспорт и массовая заливка.">
+  <meta property="og:title" content="Omnicard AI — инженерный кейс: три точки входа на одном backend">
+  <meta property="og:description" content="211 000 строк кода, 5 300+ автотестов, 109 миграций БД. Telegram-бот, Mini App и веб-SPA: единая авторизация, платежи ЮKassa, AI-генерация инфографики 1200×1600.">
   <meta property="og:url" content="https://sellerseoai.ru/landing/">
   <meta property="og:image" content="https://sellerseoai.ru/landing/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Omnicard AI — генератор SEO-карточек для Wildberries и Ozon">
+  <meta property="og:image:alt" content="Omnicard AI — платформа генерации карточек для Wildberries и Ozon">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Omnicard AI — SEO-карточки для Wildberries и Ozon">
-  <meta name="twitter:description" content="Заголовки, описания, характеристики и ключевые слова под алгоритмы маркетплейсов.">
+  <meta name="twitter:title" content="Omnicard AI — инженерный кейс: три точки входа на одном backend">
+  <meta name="twitter:description" content="211 000 строк кода, 5 300+ автотестов, 109 миграций БД: Telegram-бот, Mini App и веб-SPA на общей кодовой базе.">
   <meta name="twitter:image" content="https://sellerseoai.ru/landing/og-image.png">
-  <meta name="twitter:image:alt" content="Omnicard AI — генератор SEO-карточек для Wildberries и Ozon">
+  <meta name="twitter:image:alt" content="Omnicard AI — платформа генерации карточек для Wildberries и Ozon">
 
   <link rel="icon" type="image/svg+xml" href="assets/omnicard-logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
@@ -43,46 +43,20 @@
       {
         "@type": "Organization",
         "name": "Omnicard AI",
-        "url": "https://sellerseoai.ru/landing/",
+        "url": "https://sellerseoai.ru",
         "logo": "https://sellerseoai.ru/landing/omnicard-logo.svg"
       },
       {
         "@type": "SoftwareApplication",
         "name": "Omnicard AI",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "url": "https://sellerseoai.ru/landing/",
-        "description": "Генератор SEO-карточек для Wildberries и Ozon: заголовки, описания, характеристики и ключевые слова.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "FREE",
-            "price": "0",
-            "priceCurrency": "RUB",
-            "description": "5 токенов генераций"
-          },
-          {
-            "@type": "Offer",
-            "name": "STARTER",
-            "price": "590",
-            "priceCurrency": "RUB",
-            "description": "100 токенов генераций"
-          },
-          {
-            "@type": "Offer",
-            "name": "PRO",
-            "price": "1690",
-            "priceCurrency": "RUB",
-            "description": "450 + 50 бонусных токенов генераций"
-          },
-          {
-            "@type": "Offer",
-            "name": "AGENCY",
-            "price": "3990",
-            "priceCurrency": "RUB",
-            "description": "1800 + 200 бонусных токенов генераций"
-          }
-        ]
+        "operatingSystem": "Web, Android, iOS",
+        "url": "https://sellerseoai.ru",
+        "description": "SaaS-платформа и AI-конвейер для карточек Wildberries и Ozon: SEO-генерация, аудит, инфографика 1200×1600.",
+        "creator": {
+          "@type": "Organization",
+          "name": "Omnicard AI"
+        }
       }
     ]
   }
@@ -98,134 +72,243 @@
         <span class="brand-name">Omnicard AI</span>
       </a>
       <div class="nav-links">
+        <a href="#scale">Масштаб</a>
+        <a href="#architecture">Архитектура</a>
+        <a href="#optimizations">Оптимизации</a>
         <a href="#features">Возможности</a>
-        <a href="#how">Как это работает</a>
-        <a href="#pricing">Тарифы</a>
-        <a href="#stack">Технологии</a>
+        <a href="#stack">Стек</a>
+        <a href="#offer">Под ключ</a>
       </div>
-      <a class="btn btn-secondary" href="https://sellerseoai.ru/landing/">Открыть сайт</a>
+      <a class="btn btn-secondary" href="https://sellerseoai.ru">Открыть продукт</a>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
-        <h1 id="hero-title">SEO-карточки для Wildberries и Ozon за минуту</h1>
+        <h1 id="hero-title">Один backend, три точки входа: бот, Telegram Mini App и веб-SPA</h1>
         <p class="hero-sub">
-          Omnicard AI собирает заголовок, описание, характеристики и ключевые слова
-          под алгоритмы маркетплейсов, проверяет готовые карточки и помогает вести каталог.
+          Omnicard AI — SaaS-платформа и AI-конвейер для селлеров и агентств на Wildberries и Ozon.
+          Общая авторизация, общий биллинг и общий код на всех входах, в продакшене с реальными
+          платежами и генерацией инфографики.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://sellerseoai.ru/landing/#pricing">Начать работу</a>
+          <a class="btn btn-primary" href="https://sellerseoai.ru">Посмотреть продукт</a>
           <a class="btn btn-secondary" href="https://t.me/wb_seo_copilot_bot">Открыть в Telegram</a>
         </div>
-        <p class="hero-note">Работает в браузере и в Telegram. Исходный код продукта закрыт.</p>
+        <p class="hero-note">Живой продукт, не демо. Исходный код закрыт.</p>
+      </div>
+    </section>
+
+    <section id="scale" aria-labelledby="scale-title">
+      <div class="container">
+        <h2 id="scale-title">Инженерный масштаб</h2>
+        <p class="section-sub">Цифры по текущей кодовой базе продукта: платформа растёт вместе с каталогами клиентов.</p>
+        <ul class="metrics" role="list">
+          <li class="metric">
+            <p class="metric-value">≈211 000</p>
+            <p class="metric-label">строк кода: backend, фронтенд, тесты, миграции</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">4 150+</p>
+            <p class="metric-label">автотестов backend на pytest, порог покрытия 80 %</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">1 200+</p>
+            <p class="metric-label">тестов фронтенда на Vitest</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">109</p>
+            <p class="metric-label">миграций базы данных</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <h2 id="architecture-title">Архитектура: одно ядро, три поверхности</h2>
+        <p class="section-sub">
+          Новая функция появляется сразу во всех входах: бизнес-логика живёт в одном месте,
+          а поверхности отвечают только за представление.
+        </p>
+        <ul class="entry-grid" role="list">
+          <li class="entry-card">
+            <span class="entry-kicker">Telegram</span>
+            <h3>Бот</h3>
+            <p>Сценарии без приложения: генерация карточки, аудит, история, оплата прямо в чате.</p>
+          </li>
+          <li class="entry-card">
+            <span class="entry-kicker">Telegram</span>
+            <h3>Mini App</h3>
+            <p>Полноценный интерфейс внутри Telegram: React-приложение, авторизация по данным Telegram.</p>
+          </li>
+          <li class="entry-card">
+            <span class="entry-kicker">Web</span>
+            <h3>Веб-приложение</h3>
+            <p>Та же кодовая база в браузере: вход по e-mail, тот же кабинет, история и биллинг.</p>
+          </li>
+        </ul>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <h3>Слои и DI</h3>
+            <p>Роутер → сервис → репозиторий, зависимости строго внутрь; контракты — протоколами, внедрение через Dishka.</p>
+          </li>
+          <li class="card">
+            <h3>Данные</h3>
+            <p>PostgreSQL через PostgREST и RPC без ORM, Redis и Taskiq для фоновых задач и очередей.</p>
+          </li>
+          <li class="card">
+            <h3>Платежи</h3>
+            <p>ЮKassa: разовые, рекуррентные и пакетные списания, идемпотентные вебхуки, токены и подписки.</p>
+          </li>
+          <li class="card">
+            <h3>AI-конвейер</h3>
+            <p>Оркестрация LLM-запросов, правила под каждую площадку, инфографика 1200×1600 на Pillow с контролем вёрстки.</p>
+          </li>
+          <li class="card">
+            <h3>Качество</h3>
+            <p>Строгая типизация и линтеры в pre-commit, тесты с порогом покрытия, CI на каждый push.</p>
+          </li>
+          <li class="card">
+            <h3>Эксплуатация</h3>
+            <p>Фоновые задачи отдельно от запросов, таймауты на весь внешний ввод-вывод, единый формат ошибок.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="features" aria-labelledby="features-title">
       <div class="container">
-        <h2 id="features-title">Что делает Omnicard AI</h2>
-        <p class="section-sub">Пять задач, которые закрывает продукт для продавца и агентства.</p>
+        <h2 id="features-title">Что реализовано</h2>
+        <p class="section-sub">Продуктовые модули, которые уже работают на клиентских каталогах.</p>
         <ul class="card-grid" role="list">
           <li class="card">
-            <h3>Генерация карточки</h3>
-            <p>Заголовок с ключевыми словами, продающее описание, характеристики и теги под выбранную площадку.</p>
+            <h3>Генерация и SEO</h3>
+            <p>Заголовок, описание, характеристики и ключевые слова под алгоритмы Wildberries и Ozon.</p>
           </li>
           <li class="card">
-            <h3>Аудит готовой карточки</h3>
-            <p>Оценка качества и список слабых мест, которые мешают карточке находиться в поиске.</p>
+            <h3>Три режима глубины</h3>
+            <p>Fast, Expert и Ultra: разная проработка и разная стоимость в токенах на одну карточку.</p>
           </li>
           <li class="card">
-            <h3>История и поиск</h3>
-            <p>Все генерации сохраняются: их можно найти по тексту, отфильтровать и вернуться к результату.</p>
+            <h3>Preflight-аудит</h3>
+            <p>Автоматический разбор готовой карточки и список слабых мест, которые мешают поиску.</p>
           </li>
           <li class="card">
-            <h3>Улучшение и экспорт</h3>
-            <p>Доработка готовой карточки и выгрузка результата в удобном текстовом формате.</p>
+            <h3>Конкуренты</h3>
+            <p>Парсинг карточек конкурентов: сравнение структуры, ключевые слова, ориентиры по выдаче.</p>
           </li>
           <li class="card">
-            <h3>Массовая работа</h3>
-            <p>Пакетная заливка каталога и публикация карточек в кабинет продавца без ручного переноса.</p>
+            <h3>Инфографика 1200×1600</h3>
+            <p>AI-фоны, пресеты стилей и автоматическая проверка качества вёрстки карточки.</p>
+          </li>
+          <li class="card">
+            <h3>Каталог и биллинг</h3>
+            <p>Пакетная обработка, история генераций с поиском, экспорт, токены, подписки и реферальная программа.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="how" aria-labelledby="how-title">
+    <section id="optimizations" aria-labelledby="optimizations-title">
       <div class="container">
-        <h2 id="how-title">Как это работает</h2>
-        <ol class="steps" role="list">
-          <li>
-            <h3>Опишите товар</h3>
-            <p>Короткое описание, характеристики или ссылка на текущую карточку.</p>
+        <h2 id="optimizations-title">Инженерные оптимизации</h2>
+        <p class="section-sub">Декабрь 2026: скорость запуска Mini App и входа в аккаунт.</p>
+        <ul class="opt-list" role="list">
+          <li class="opt-item">
+            <h3>Мгновенный старт Mini App</h3>
+            <p>Внешний Telegram SDK подключается асинхронной инъекцией и больше не блокирует загрузку бандла: интерфейс рисуется сразу, SDK догружается фоном. Убраны простои до 5 секунд.</p>
           </li>
-          <li>
-            <h3>Выберите площадку</h3>
-            <p>Wildberries, Ozon или оба маркетплейса сразу — требования к карточкам различаются.</p>
+          <li class="opt-item">
+            <h3>Авторизация за один запрос</h3>
+            <p>Восстановление сессии укладывается в один сетевой запрос вместо трёх: данные инициализации берутся из кэша, а не запрашиваются заново.</p>
           </li>
-          <li>
-            <h3>Получите результат</h3>
-            <p>SEO-заголовок, описание, характеристики и ключевые слова за секунды.</p>
+          <li class="opt-item">
+            <h3>Параллельная предзагрузка</h3>
+            <p>Профиль и баланс запрашиваются одновременно, экран сразу показывает скелетоны, вёрстка не прыгает при подстановке данных (CLS = 0).</p>
           </li>
-          <li>
-            <h3>Опубликуйте</h3>
-            <p>Скопируйте в кабинет продавца или продолжите в приложении: история, экспорт, улучшения.</p>
-          </li>
-        </ol>
+        </ul>
       </div>
     </section>
 
-    <section id="pricing" aria-labelledby="pricing-title">
+    <section id="shots" aria-labelledby="shots-title">
       <div class="container">
-        <h2 id="pricing-title">Тарифы</h2>
-        <p class="section-sub">Оплата токенами генераций. Одна карточка списывает фиксированное число токенов в зависимости от глубины проработки.</p>
-        <ul class="pricing-list" role="list">
-          <li class="price-card">
-            <h3>FREE</h3>
-            <p class="price">0 ₽</p>
-            <p class="tokens">5 токенов</p>
-            <p>Чтобы оценить качество генераций.</p>
+        <h2 id="shots-title">Интерфейс</h2>
+        <p class="section-sub">Экраны Telegram Mini App и карточки инфографики, сгенерированные AI-конвейером.</p>
+        <ul class="gallery" role="list" data-gallery>
+          <li class="gallery-item">
+            <figure class="shot shot-phone">
+              <img class="shot-img" src="assets/screen-miniapp.png" alt="Telegram Mini App: экран генерации карточки товара" width="720" height="1280" decoding="async">
+              <figcaption>Mini App: генерация карточки</figcaption>
+            </figure>
           </li>
-          <li class="price-card">
-            <h3>STARTER</h3>
-            <p class="price">590 ₽</p>
-            <p class="tokens">100 токенов</p>
-            <p>Для первых карточек и теста ниши.</p>
+          <li class="gallery-item">
+            <figure class="shot shot-card">
+              <img class="shot-img" src="assets/screen-infographic.png" alt="Сгенерированная карточка инфографики 1200×1600" width="1200" height="1600" decoding="async">
+              <figcaption>Инфографика 1200×1600 из AI-конвейера</figcaption>
+            </figure>
           </li>
-          <li class="price-card price-card-featured">
-            <h3>PRO</h3>
-            <p class="price">1 690 ₽</p>
-            <p class="tokens">450 + 50 бонусных токенов</p>
-            <p>Для регулярной работы с каталогом.</p>
+          <!-- Широкая карточка: замените на реальный экран каталога, когда он появится.
+          <li class="gallery-item">
+            <figure class="shot shot-wide">
+              <img class="shot-img" src="assets/screen-batch.png" alt="Пакетная обработка каталога" width="1200" height="675" decoding="async">
+              <figcaption>Пакетная обработка каталога</figcaption>
+            </figure>
           </li>
-          <li class="price-card">
-            <h3>AGENCY</h3>
-            <p class="price">3 990 ₽</p>
-            <p class="tokens">1800 + 200 бонусных токенов</p>
-            <p>Для агентств и больших каталогов.</p>
+          -->
+          <li class="gallery-item">
+            <figure class="shot shot-wide">
+              <img class="shot-img" src="assets/og-image.png" alt="Витрина Omnicard AI: обзор возможностей продукта" width="1200" height="630" decoding="async">
+              <figcaption>Витрина продукта: обзор возможностей</figcaption>
+            </figure>
           </li>
         </ul>
-        <p class="canon-note">
-          Актуальные условия — на <a href="https://sellerseoai.ru/landing/#pricing">sellerseoai.ru</a>.
-        </p>
       </div>
     </section>
 
     <section id="stack" aria-labelledby="stack-title">
       <div class="container">
-        <h2 id="stack-title">Технологии</h2>
-        <p class="section-sub">Продукт собран на зрелом открытом стеке; исходный код закрыт.</p>
+        <h2 id="stack-title">Стек</h2>
+        <p class="section-sub">Зрелые инструменты без экзотики: продукт должен жить годами и передаваться другой команде.</p>
         <ul class="stack-list" role="list">
-          <li>Python</li>
+          <li>Python 3.12</li>
           <li>FastAPI</li>
+          <li>Dishka</li>
           <li>PostgreSQL</li>
           <li>Redis</li>
+          <li>Taskiq</li>
+          <li>aiogram 3</li>
           <li>React</li>
           <li>TypeScript</li>
-          <li>Telegram Bot API</li>
+          <li>Vite</li>
+          <li>Tailwind</li>
           <li>ЮKassa</li>
+          <li>OpenRouter</li>
+          <li>Pillow</li>
         </ul>
+      </div>
+    </section>
+
+    <section id="offer" aria-labelledby="offer-title">
+      <div class="container">
+        <h2 id="offer-title">Разработка аналогичных систем под ключ</h2>
+        <div class="offer">
+          <div class="offer-body">
+            <h3>Telegram Mini Apps, боты с оплатой и AI-конвейеры</h3>
+            <ul class="offer-list" role="list">
+              <li>Telegram-бот и Mini App с личным кабинетом, подписками и биллингом.</li>
+              <li>Платежи ЮKassa: разовые, рекуррентные и пакетные списания с идемпотентной обработкой вебхуков.</li>
+              <li>LLM-интеграции и пайплайны генерации контента с автоматическим контролем качества.</li>
+              <li>Backend на FastAPI: строгая типизация, автотесты, CI, без ORM-балласта.</li>
+            </ul>
+            <div class="offer-cta">
+              <a class="btn btn-primary" href="https://t.me/wb_seo_copilot_bot">Написать в Telegram</a>
+              <a class="btn btn-secondary" href="https://sellerseoai.ru/landing/">Посмотреть продукт</a>
+            </div>
+            <p class="offer-note">Ориентир по срокам — от 7–14 дней на первый рабочий контур: ядро архитектуры уже отлажено на этом продукте.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -233,12 +316,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <nav aria-label="Документы и поддержка">
-        <a href="https://sellerseoai.ru/landing/">Сайт</a>
+        <a href="https://sellerseoai.ru">Сайт</a>
+        <a href="https://sellerseoai.ru/landing/">Лендинг</a>
         <a href="https://sellerseoai.ru/legal/">Юридические документы</a>
-        <a href="https://t.me/wb_seo_copilot_bot">Поддержка в Telegram</a>
+        <a href="https://t.me/wb_seo_copilot_bot">Telegram</a>
       </nav>
       <p class="footer-copy">© Omnicard AI, 2026</p>
-      <p class="footer-note">Слой затрудняет случайное копирование, но не защищает от view-source, devtools и скриншотов.</p>
+      <p class="footer-note">Материалы витрины — по проприетарной лицензии. Исходный код продукта закрыт.</p>
     </div>
   </footer>
 
