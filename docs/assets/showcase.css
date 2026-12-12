@@ -82,11 +82,7 @@ body {
   font-size: var(--fs-2);
   line-height: 1.6;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 25% 0%, rgba(91, 33, 182, 0.35) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 100%, rgba(30, 64, 175, 0.3) 0%, transparent 55%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -129,8 +125,6 @@ body {
   z-index: 10;
   border-bottom: 1px solid var(--border);
   background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(8px);
 }
 
 .nav {
@@ -232,9 +226,9 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-blue) 100%);
+  /* Градиент — только на primary CTA (бренд #5B21B6 → #1E40AF), без свечения. */
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent-blue) 100%);
   color: #ffffff;
-  box-shadow: 0 8px 24px rgba(91, 33, 182, 0.35);
 }
 
 .btn-primary:hover {

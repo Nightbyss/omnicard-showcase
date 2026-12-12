@@ -1,0 +1,36 @@
+name: guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Верхний уровень без прав: job запрашивает только чтение репозитория.
+permissions:
+  contents: read
+
+concurrency:
+  group: guard
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deny-list guard on published site (docs/)
+        run: python scripts/guard.py docs
+      - name: Run deny-list guard on repository root
+        run: python scripts/guard.py
