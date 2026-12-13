@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Omnicard AI — инженерный кейс: бот, Telegram Mini App и веб-SPA на одном backend</title>
-  <meta name="description" content="Кейс Omnicard AI: SaaS-платформа для карточек Wildberries и Ozon. Один backend и три точки входа, ≈224 000 строк Python/TypeScript (backend, тесты и фронтенд), 6 212 автотестов, AI-генерация инфографики 1200×1600.">
+  <title>Omnicard AI — карточки Wildberries и Ozon: генерация, аудит, инфографика</title>
+  <meta name="description" content="Omnicard AI для селлеров и агентств: SEO-генерация карточек Wildberries и Ozon, аудит, инфографика 1200×1600, позиции WB и черновики ответов на отзывы. Один backend и три точки входа, ≈224 000 строк Python/TypeScript (backend, тесты и фронтенд), 6 212 автотестов.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Omnicard AI">
-  <meta property="og:title" content="Omnicard AI — инженерный кейс: три точки входа на одном backend">
+  <meta property="og:title" content="Omnicard AI — карточки Wildberries и Ozon в одном продукте">
   <meta property="og:description" content="≈224 000 строк Python/TypeScript (backend, тесты и фронтенд), 6 212 автотестов, 117 миграций БД. Telegram-бот, Mini App и веб-SPA: единая авторизация, платежи ЮKassa, AI-генерация инфографики 1200×1600.">
   <meta property="og:url" content="https://sellerseoai.ru/landing/">
   <meta property="og:image" content="https://sellerseoai.ru/landing/og-image.png">
@@ -26,7 +26,7 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Omnicard AI — инженерный кейс: три точки входа на одном backend">
+  <meta name="twitter:title" content="Omnicard AI — карточки Wildberries и Ozon в одном продукте">
   <meta name="twitter:description" content="≈224 000 строк Python/TypeScript (backend, тесты и фронтенд), 6 212 автотестов, 117 миграций БД: Telegram-бот, Mini App и веб-SPA на общей кодовой базе.">
   <meta name="twitter:image" content="https://sellerseoai.ru/landing/og-image.png">
   <meta name="twitter:image:alt" content="Omnicard AI — платформа генерации карточек для Wildberries и Ozon">
@@ -73,9 +73,9 @@
       </a>
       <div class="nav-links">
         <a href="#scale">Масштаб</a>
+        <a href="#features">Возможности</a>
         <a href="#architecture">Архитектура</a>
         <a href="#optimizations">Оптимизации</a>
-        <a href="#features">Возможности</a>
         <a href="#stack">Стек</a>
         <a href="#offer">Под ключ</a>
       </div>
@@ -86,11 +86,11 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-inner">
-        <h1 id="hero-title">Один backend, три точки входа: бот, Telegram Mini App и веб-SPA</h1>
+        <h1 id="hero-title">Карточки Wildberries и Ozon — генерация, аудит и инфографика в одном продукте</h1>
         <p class="hero-sub">
-          Omnicard AI — SaaS-платформа и AI-конвейер для селлеров и агентств на Wildberries и Ozon.
-          Общая авторизация, общий биллинг и общий код на всех входах, в продакшене с реальными
-          платежами и генерацией инфографики.
+          Omnicard AI для селлеров и агентств: SEO-тексты под поиск площадок, проверка слабых мест
+          карточки, инфографика 1200×1600, позиции WB и черновики ответов на отзывы — в Telegram
+          и в браузере, с реальными платежами.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://sellerseoai.ru">Посмотреть продукт</a>
@@ -103,7 +103,7 @@
     <section id="scale" aria-labelledby="scale-title">
       <div class="container">
         <h2 id="scale-title">Инженерный масштаб</h2>
-        <p class="section-sub">Цифры по текущей кодовой базе продукта, снимок — 13.12.2026 (команды подсчёта — в README.md проекта, раздел «Цифры»).</p>
+        <p class="section-sub">Цифры по текущей кодовой базе продукта, снимок — 13.12.2026. Итого 6 212 автотестов (4 800 backend + 1 412 фронтенда); команды подсчёта — в README.md проекта, раздел «Цифры».</p>
         <ul class="metrics" role="list">
           <li class="metric">
             <p class="metric-value">≈224 000</p>
@@ -125,60 +125,7 @@
       </div>
     </section>
 
-    <section id="architecture" aria-labelledby="architecture-title">
-      <div class="container">
-        <h2 id="architecture-title">Архитектура: одно ядро, три поверхности</h2>
-        <p class="section-sub">
-          Новая функция появляется сразу во всех входах: бизнес-логика живёт в одном месте,
-          а поверхности отвечают только за представление.
-        </p>
-        <ul class="entry-grid" role="list">
-          <li class="entry-card">
-            <span class="entry-kicker">Telegram</span>
-            <h3>Бот</h3>
-            <p>Сценарии без приложения: генерация карточки, аудит, история, оплата прямо в чате.</p>
-          </li>
-          <li class="entry-card">
-            <span class="entry-kicker">Telegram</span>
-            <h3>Mini App</h3>
-            <p>Полноценный интерфейс внутри Telegram: React-приложение, авторизация по данным Telegram.</p>
-          </li>
-          <li class="entry-card">
-            <span class="entry-kicker">Web</span>
-            <h3>Веб-приложение</h3>
-            <p>Та же кодовая база в браузере: вход по e-mail, тот же кабинет, история и биллинг.</p>
-          </li>
-        </ul>
-        <ul class="card-grid" role="list">
-          <li class="card">
-            <h3>Слои и DI</h3>
-            <p>Роутер → сервис → репозиторий, зависимости строго внутрь; контракты — протоколами, внедрение через Dishka.</p>
-          </li>
-          <li class="card">
-            <h3>Данные</h3>
-            <p>PostgreSQL через PostgREST и RPC без ORM, Redis и Taskiq для фоновых задач и очередей.</p>
-          </li>
-          <li class="card">
-            <h3>Платежи</h3>
-            <p>ЮKassa: разовые, рекуррентные и пакетные списания, идемпотентные вебхуки, токены и подписки.</p>
-          </li>
-          <li class="card">
-            <h3>AI-конвейер</h3>
-            <p>Оркестрация LLM-запросов, правила под каждую площадку, инфографика 1200×1600 на Pillow с контролем вёрстки.</p>
-          </li>
-          <li class="card">
-            <h3>Качество</h3>
-            <p>Строгая типизация и линтеры в pre-commit, тесты с порогом покрытия, CI на каждый push.</p>
-          </li>
-          <li class="card">
-            <h3>Эксплуатация</h3>
-            <p>Фоновые задачи отдельно от запросов, таймауты на весь внешний ввод-вывод, единый формат ошибок.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="features" aria-labelledby="features-title">
+<section id="features" aria-labelledby="features-title">
       <div class="container">
         <h2 id="features-title">Что реализовано</h2>
         <p class="section-sub">Продуктовые модули, которые уже работают на клиентских каталогах.</p>
@@ -192,8 +139,8 @@
             <p>Fast, Expert и Ultra: разная проработка и разная стоимость в токенах на одну карточку.</p>
           </li>
           <li class="card">
-            <h3>Preflight-аудит</h3>
-            <p>Автоматический разбор готовой карточки и список слабых мест, которые мешают поиску.</p>
+            <h3>Аудит карточки</h3>
+            <p>Автоматический разбор готовой карточки и список того, чего не хватает в поиске: слабые места, упущенные запросы и характеристики.</p>
           </li>
           <li class="card">
             <h3>Конкуренты</h3>
@@ -201,42 +148,25 @@
           </li>
           <li class="card">
             <h3>Инфографика 1200×1600</h3>
-            <p>AI-фоны, пресеты стилей и автоматическая проверка качества вёрстки карточки.</p>
+            <p>AI-фоны, пресеты стилей, убрать фон у готового кадра и автоматическая проверка качества вёрстки карточки.</p>
           </li>
           <li class="card">
             <h3>Отзывы WB и смена фона</h3>
             <p>Автоответы на отзывы и вопросы WB — черновики с одобрением; пресеты смены фона инфографики.</p>
           </li>
           <li class="card">
+            <h3>Позиции WB</h3>
+            <p>Мониторинг позиции товара в выдаче по запросу: артикул, запрос и история снимков со сдвигом позиции.</p>
+          </li>
+          <li class="card">
             <h3>Каталог и биллинг</h3>
-            <p>Пакетная обработка, история генераций с поиском, экспорт, токены, подписки и реферальная программа.</p>
+            <p>Пакетная обработка каталога, история генераций с поиском, экспорт, токены, подписки и реферальная программа.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="optimizations" aria-labelledby="optimizations-title">
-      <div class="container">
-        <h2 id="optimizations-title">Инженерные оптимизации</h2>
-        <p class="section-sub">Декабрь 2026: скорость запуска Mini App и входа в аккаунт.</p>
-        <ul class="opt-list" role="list">
-          <li class="opt-item">
-            <h3>Мгновенный старт Mini App</h3>
-            <p>Внешний Telegram SDK подключается асинхронной инъекцией и больше не блокирует загрузку бандла: интерфейс рисуется сразу, SDK догружается фоном. Убраны простои до 5 секунд.</p>
-          </li>
-          <li class="opt-item">
-            <h3>Авторизация за один запрос</h3>
-            <p>Восстановление сессии укладывается в один сетевой запрос вместо трёх: данные инициализации берутся из кэша, а не запрашиваются заново.</p>
-          </li>
-          <li class="opt-item">
-            <h3>Параллельная предзагрузка</h3>
-            <p>Профиль и баланс запрашиваются одновременно, экран сразу показывает скелетоны, вёрстка не прыгает при подстановке данных (CLS = 0).</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="shots" aria-labelledby="shots-title">
+<section id="shots" aria-labelledby="shots-title">
       <div class="container">
         <h2 id="shots-title">Интерфейс</h2>
         <p class="section-sub">Рабочие экраны Telegram Mini App и карточка инфографики, собранная AI-конвейером продукта.</p>
@@ -293,7 +223,81 @@
       </div>
     </section>
 
-    <section id="stack" aria-labelledby="stack-title">
+<section id="architecture" aria-labelledby="architecture-title">
+      <div class="container">
+        <h2 id="architecture-title">Архитектура: одно ядро, три поверхности</h2>
+        <p class="section-sub">
+          Новая функция появляется сразу во всех входах: бизнес-логика живёт в одном месте,
+          а поверхности отвечают только за представление.
+        </p>
+        <ul class="entry-grid" role="list">
+          <li class="entry-card">
+            <span class="entry-kicker">Telegram</span>
+            <h3>Бот</h3>
+            <p>Сценарии без приложения: генерация карточки, аудит, история, оплата прямо в чате.</p>
+          </li>
+          <li class="entry-card">
+            <span class="entry-kicker">Telegram</span>
+            <h3>Mini App</h3>
+            <p>Полноценный интерфейс внутри Telegram: React-приложение, авторизация по данным Telegram.</p>
+          </li>
+          <li class="entry-card">
+            <span class="entry-kicker">Web</span>
+            <h3>Веб-приложение</h3>
+            <p>Та же кодовая база в браузере: вход по e-mail, тот же кабинет, история и биллинг.</p>
+          </li>
+        </ul>
+        <ul class="card-grid" role="list">
+          <li class="card">
+            <h3>Слои и DI</h3>
+            <p>Роутер → сервис → репозиторий, зависимости строго внутрь; контракты — протоколами, внедрение через Dishka.</p>
+          </li>
+          <li class="card">
+            <h3>Данные</h3>
+            <p>PostgreSQL через PostgREST и RPC без ORM, Redis и Taskiq для фоновых задач и очередей.</p>
+          </li>
+          <li class="card">
+            <h3>Платежи</h3>
+            <p>ЮKassa: разовые, рекуррентные и пакетные списания, идемпотентные вебхуки, токены и подписки.</p>
+          </li>
+          <li class="card">
+            <h3>AI-конвейер</h3>
+            <p>Оркестрация LLM-запросов, правила под каждую площадку, инфографика 1200×1600 на Pillow с контролем вёрстки.</p>
+          </li>
+          <li class="card">
+            <h3>Качество</h3>
+            <p>Строгая типизация и линтеры в pre-commit, тесты с порогом покрытия, CI на каждый push.</p>
+          </li>
+          <li class="card">
+            <h3>Эксплуатация</h3>
+            <p>Фоновые задачи отдельно от запросов, таймауты на весь внешний ввод-вывод, единый формат ошибок.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+<section id="optimizations" aria-labelledby="optimizations-title">
+      <div class="container">
+        <h2 id="optimizations-title">Инженерные оптимизации</h2>
+        <p class="section-sub">Декабрь 2026: скорость запуска Mini App и входа в аккаунт.</p>
+        <ul class="opt-list" role="list">
+          <li class="opt-item">
+            <h3>Мгновенный старт Mini App</h3>
+            <p>Внешний Telegram SDK подключается асинхронной инъекцией и больше не блокирует загрузку бандла: интерфейс рисуется сразу, SDK догружается фоном. Убраны простои до 5 секунд.</p>
+          </li>
+          <li class="opt-item">
+            <h3>Авторизация за один запрос</h3>
+            <p>Восстановление сессии укладывается в один сетевой запрос вместо трёх: данные инициализации берутся из кэша, а не запрашиваются заново.</p>
+          </li>
+          <li class="opt-item">
+            <h3>Параллельная предзагрузка</h3>
+            <p>Профиль и баланс запрашиваются одновременно, экран сразу показывает скелетоны, вёрстка не прыгает при подстановке данных (CLS = 0).</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+<section id="stack" aria-labelledby="stack-title">
       <div class="container">
         <h2 id="stack-title">Стек</h2>
         <p class="section-sub">Зрелые инструменты без экзотики: продукт должен жить годами и передаваться другой команде.</p>
@@ -316,7 +320,7 @@
       </div>
     </section>
 
-    <section id="offer" aria-labelledby="offer-title">
+<section id="offer" aria-labelledby="offer-title">
       <div class="container">
         <h2 id="offer-title">Разработка аналогичных систем под ключ</h2>
         <div class="offer">
@@ -337,7 +341,7 @@
         </div>
       </div>
     </section>
-  </main>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
