@@ -80,6 +80,11 @@ Omnicard AI — коммерческая платформа, которая де
 | <img src="docs/assets/screen-generate.png" alt="Форма генерации: площадка, режимы Fast/Expert/Ultra, описание товара" width="230"> | <img src="docs/assets/screen-infographic.webp" alt="Сгенерированная карточка инфографики 1200×1600" width="230"> | <img src="docs/assets/screen-result.png" alt="Результат: SEO-описание и характеристики с пояснениями" width="230"> | <img src="docs/assets/screen-history.png" alt="История генераций: поиск и список карточек WB и Ozon" width="230"> |
 | Площадка, режим глубины, описание товара | Фон, вёрстка и тексты собраны автоматически | SEO-описание и характеристики с пояснениями | Поиск по истории, площадки и режимы генерации |
 
+| Позиции WB | Отзывы WB | Пресеты фона на результате |
+|---|---|---|
+| <img src="docs/assets/screen-positions.png" alt="Позиции WB: мониторинг позиции товара в выдаче по поисковому запросу" width="230"> | <img src="docs/assets/screen-wb-reviews.png" alt="Отзывы WB: черновики ответов на отзывы и вопросы покупателей" width="230"> | <img src="docs/assets/screen-bg-presets.png" alt="AI-изображения на результате: пресеты смены фона готового кадра" width="230"> |
+| Артикул и запрос, сдвиг позиции в выдаче | Токен WB, черновики ответов с одобрением | Белый, тёплая комната, природа, подиум — одним нажатием |
+
 ## Стек
 
 Python 3.12 · FastAPI · Dishka · PostgreSQL · Redis · Taskiq · aiogram 3 · React · TypeScript ·
